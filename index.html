@@ -135,7 +135,7 @@ async function patch(){
     const {data:p,error}=await sb.from('products').insert({name:val('pn'),category:val('pc'),brand:val('pb'),power:val('pw')}).select().single();
     if(error)return alert(error.message);
     await sb.from('units').insert(Array.from({length:n},(_,i)=>({product_id:p.id,label:n>1?'n°'+(i+1):null})));patch()};
-  const mark=()=>document.querySelectorAll('[data-id]').forEach(b=>{const on=b.dataset.id===sessionStorage.target;b.dataset.l=b.dataset.l||b.textContent;b.textContent=(on?'✔ Cible : ':'')+b.dataset.l;b.style.borderColor=on?'var(--ac)':''});
+  const mark=()=>document.querySelectorAll('[data-id]').forEach(b=>{const on=b.dataset.id===sessionStorage.target;b.style.borderColor=on?'var(--range)':'';b.style.boxShadow=on?'0 0 0 2px var(--range)':''});
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{sessionStorage.target=sessionStorage.target===b.dataset.id?'':b.dataset.id;mark()});mark();
   $('#gen').onclick=async()=>{const n=Math.min(500,Math.max(1,+val('gn')||1));
     const {data:T}=await sb.from('units').select('tag_code').not('tag_code','is',null);const used=new Set((T||[]).map(t=>t.tag_code)),out=new Set();
