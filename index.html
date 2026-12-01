@@ -26,7 +26,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);bor
 nav a{flex:1;text-align:center;padding:14px 4px;color:var(--mu);text-decoration:none;font-weight:600}nav a.on{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
 .err{color:var(--reparer)}:focus-visible{outline:2px solid var(--ac)}
 </style></head><body><main id="app"></main><nav id="nav"></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <script>
 // ⚙️ À REMPLIR (Supabase > Project Settings > API). Seule la clé "anon" ici, jamais service_role.
 const SUPABASE_URL='https://vhjhumogspxuzrxwhphv.supabase.co', SUPABASE_ANON_KEY='sb_publishable_uxNk_hvzbeUYAHZCnHK8gg_SFOsNtAo';
@@ -45,7 +45,7 @@ async function boot(){
   if(!session) return login();
   const {data:m}=await sb.from('members').select('org_id').maybeSingle();
   if(!m) return setup();
-  addEventListener('hashchange',route);route();
+  if(!window._h){addEventListener('hashchange',route);window._h=1}route();
 }
 function login(msg=''){
   app.innerHTML=`<h1>DJ Stock</h1><div class="card">${f('em','Email','','email')}${f('pw','Mot de passe','','password')}
@@ -76,7 +76,7 @@ async function home(){
       <div class="mu">${esc([p.category,p.brand,p.power].filter(Boolean).join(' · '))}</div>
       ${p.units.filter(u=>u.state!=='range').map(u=>badge(u.state)).join(' ')}</a>`}).join('')||'<p class="mu">Rien ici. Va dans Patch pour ajouter ton matériel.</p>';};
   app.innerHTML=`<h1>Stock</h1><input id="q" placeholder="Rechercher" value="${esc(filter.q)}">
-  <select id="fs"><option value="">Tous les états</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${filter.s===k?'selected':''}>${v}</option>`)}</select><div id="list"></div>`;
+  <select id="fs"><option value="">Tous les états</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${filter.s===k?'selected':''}>${v}</option>`).join('')}</select><div id="list"></div>`;
   $('#q').oninput=e=>{filter.q=e.target.value;draw()};$('#fs').onchange=e=>{filter.s=e.target.value;draw()};draw();
 }
 
@@ -110,7 +110,7 @@ async function tag(code){
   if(!/^\d{8}$/.test(code))return app.innerHTML=`<h1>Code invalide</h1><p>Un code de tag fait 8 chiffres.</p>`;
   const {data:u}=await sb.from('units').select('id').eq('tag_code',code).maybeSingle();
   if(u)return go('/u/'+u.id);
-  const {data:Q}=await sb.from('units').select('id,label,products(name)').is('tag_code',null).order('created_at',{foreignTable:'products'}).limit(30);
+  const {data:Q}=await sb.from('units').select('id,label,products(name)').is('tag_code',null).limit(30);
   const target=sessionStorage.target&&Q.find(x=>x.id===sessionStorage.target)||Q[0];
   app.innerHTML=`<h1>Tag inconnu</h1><p class="mu">Code ${esc(code)}</p>`+(target?
   `<div class="card"><p>Associer à <b>${esc(target.products.name)} ${esc(target.label||'')}</b> ?</p><button id="ok">Oui, associer</button></div>
