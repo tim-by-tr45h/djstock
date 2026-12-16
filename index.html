@@ -1,153 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DJ Stock">
-<meta name="theme-color" content="#14161c"><title>DJ Stock</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15141D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StuffBox">
+<title>StuffBox</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f3f6;--sf:#fff;--ln:#d9dbe3;--tx:#1a1c24;--mu:#666b7a;--ac:#e0287a;--range:#16917f;--presta:#3f6fe0;--nettoyer:#b87f0a;--reparer:#d03c3c}
-@media(prefers-color-scheme:dark){:root{--bg:#14161c;--sf:#1d2029;--ln:#2c3140;--tx:#eceef3;--mu:#9aa0b0;--ac:#ff5aa5;--range:#3fb8a5;--presta:#6c97ff;--nettoyer:#f0b43c;--reparer:#ef6a6a}}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:17px/1.4 'Barlow Semi Condensed',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
-main{max-width:640px;margin:0 auto;padding:14px}
-h1{font-size:26px;margin:6px 0 12px}h2{font-size:19px;margin:20px 0 8px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px;margin:0 0 10px;display:block;color:inherit;text-decoration:none}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.mu{color:var(--mu);font-size:15px}
-input,select,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px;width:100%;margin:0 0 8px}
-label{font-size:14px;color:var(--mu);display:block;margin-bottom:2px}
-button{width:auto;background:var(--ac);color:#fff;border:0;font-weight:700;cursor:pointer;padding:10px 16px}
-button.alt{background:var(--bg);color:var(--tx);border:1px solid var(--ln)}
-.st{display:inline-block;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:600;border:1.5px solid currentColor}
-.range{color:var(--range)}.presta{color:var(--presta)}.nettoyer{color:var(--nettoyer)}.reparer{color:var(--reparer)}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.chips button{background:var(--sf);border:2px solid currentColor;width:100%}.chips button.on{background:currentColor}.chips button.on span{color:#fff}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:14px 4px;color:var(--mu);text-decoration:none;font-weight:600}nav a.on{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
-.err{color:var(--reparer)}:focus-visible{outline:2px solid var(--ac)}
-</style></head><body><main id="app"></main><nav id="nav"></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+:root{--bg:#15141D;--card:#232130;--ink:#F1EFFA;--soft:#A9A6BD;--line:#363349;--acc:#B7B4F4;--on:#15141D;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:16px}
+h1,h2{margin:0 0 12px;line-height:1.1}
+h1{font-size:2.25rem;font-weight:800}
+h2{font-size:1.5rem;font-weight:700}
+.brand{margin:0 0 4px;font-size:1.125rem;font-weight:800;color:var(--acc)}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px 12px;min-height:44px}
+input,select{width:100%}
+button{cursor:pointer;font-weight:700}
+.main{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.full{width:100%;margin-bottom:12px}
+label{display:block;font-size:.875rem;color:var(--soft);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row>*{flex:1 1 9rem}
+.box{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c,var(--acc));border-radius:8px;padding:12px;margin-bottom:10px}
+.box small,.muted{color:var(--soft);font-weight:400;font-size:.875rem;display:block}
+.state{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:700;font-size:.875rem}
+.state i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.on{outline:3px solid var(--acc)}
+.s0{--c:#A9C6F5}.s1{--c:#C9BCF6}.s2{--c:#EDC3EC}.s3{--c:#8E8AAE}
+.code{letter-spacing:.02em}
+</style></head><body><main id="app">Chargement…</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// ⚙️ À REMPLIR (Supabase > Project Settings > API). Seule la clé "anon" ici, jamais service_role.
-const SUPABASE_URL='https://vhjhumogspxuzrxwhphv.supabase.co', SUPABASE_ANON_KEY='sb_publishable_uxNk_hvzbeUYAHZCnHK8gg_SFOsNtAo';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const ST={range:'Rangé',presta:'Sorti en presta',nettoyer:'À nettoyer',reparer:'À réparer / HS'};
-const $=s=>document.querySelector(s), app=$('#app');
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const badge=s=>`<span class="st ${s}">${ST[s]}</span>`;
-const f=(id,l,v='',t='text')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}">`;
-const val=id=>$('#'+id).value.trim()||null;
-const go=h=>{location.hash=h};
-let filter={q:'',s:''};
-
-async function boot(){
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session) return login();
-  const {data:m}=await sb.from('members').select('org_id').maybeSingle();
-  if(!m) return setup();
-  if(!window._h){addEventListener('hashchange',route);window._h=1}route();
-}
-function login(msg=''){
-  app.innerHTML=`<h1>DJ Stock</h1><div class="card">${f('em','Email','','email')}${f('pw','Mot de passe','','password')}
-  <p class="err">${msg}</p><button id="in">Se connecter</button> <button class="alt" id="up">Créer un compte</button></div>`;
-  const run=fn=>async()=>{const {error}=await sb.auth[fn]({email:val('em'),password:val('pw')});error?login(error.message):boot()};
-  $('#in').onclick=run('signInWithPassword');$('#up').onclick=run('signUp');
-}
-function setup(){
-  app.innerHTML=`<h1>Bienvenue</h1><div class="card"><p>Crée ton entreprise (premier compte = admin). Si ton équipe existe déjà, demande à l'admin de t'ajouter (voir README).</p>
-  ${f('on','Nom de l\'entreprise')}<button id="go">Créer</button></div>`;
-  $('#go').onclick=async()=>{const {error}=await sb.rpc('create_org',{n:val('on')});error?alert(error.message):boot()};
-}
-function nav(){
-  const h=location.hash;const L=[['#/','Stock'],['#/patch','Patch'],['#/maint','Maintenance'],['#/presta','Presta']];
-  $('#nav').innerHTML=L.map(([a,t])=>`<a href="${a}" class="${(a==='#/'?h===''||h==='#/':h.startsWith(a))?'on':''}">${t}</a>`).join('');
-}
-function route(){nav();const [,p,id]=location.hash.split('/');({p:product,u:unit,t:tag,patch,maint,presta}[p]||home)(id)}
-
-async function home(){
-  const {data:P,error}=await sb.from('products').select('*,units(*)').order('name');
-  if(error)return app.innerHTML=`<p class="err">${esc(error.message)}</p>`;
-  const draw=()=>{
-    const q=filter.q.toLowerCase();
-    const list=P.filter(p=>(p.name+(p.category||'')+(p.brand||'')).toLowerCase().includes(q)&&(!filter.s||p.units.some(u=>u.state===filter.s)));
-    $('#list').innerHTML=list.map(p=>{const r=p.units.filter(u=>u.state==='range').length;
-      const bad=p.units.filter(u=>u.state!=='range'&&u.state!=='presta').length;
-      return `<a class="card" href="#/p/${p.id}"><div class="row"><b>${esc(p.name)}</b><span>${r}/${p.units.length} rangés</span></div>
-      <div class="mu">${esc([p.category,p.brand,p.power].filter(Boolean).join(' · '))}</div>
-      ${p.units.filter(u=>u.state!=='range').map(u=>badge(u.state)).join(' ')}</a>`}).join('')||'<p class="mu">Rien ici. Va dans Patch pour ajouter ton matériel.</p>';};
-  app.innerHTML=`<h1>Stock</h1><input id="q" placeholder="Rechercher" value="${esc(filter.q)}">
-  <select id="fs"><option value="">Tous les états</option>${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${filter.s===k?'selected':''}>${v}</option>`).join('')}</select><div id="list"></div>`;
-  $('#q').oninput=e=>{filter.q=e.target.value;draw()};$('#fs').onchange=e=>{filter.s=e.target.value;draw()};draw();
-}
-
-async function product(id){
-  const {data:p}=await sb.from('products').select('*,units(*)').eq('id',id).single();
-  const us=p.units.sort((a,b)=>(a.label||'').localeCompare(b.label||'',undefined,{numeric:true}));
-  app.innerHTML=`<a href="#/">← Stock</a><h1>${esc(p.name)}</h1>
-  <div class="card">${f('n','Nom',p.name)}${f('c','Catégorie',p.category)}${f('b','Marque',p.brand)}${f('w','Puissance / specs',p.power)}${f('no','Notes',p.notes)}<button id="sv">Enregistrer</button></div>
-  <h2>Exemplaires (${us.length})</h2>${us.map(u=>`<a class="card" href="#/u/${u.id}"><div class="row"><b>${esc(u.label||'Sans nom')}</b>${badge(u.state)}</div>
-  <div class="mu">${u.dmx?'DMX '+esc(u.dmx)+' · ':''}${esc(u.role_note||'')} ${u.tag_code?'':'· ⚠ sans tag'}</div></a>`).join('')}
-  <button class="alt" id="add">+ Ajouter un exemplaire</button>`;
-  $('#sv').onclick=async()=>{await sb.from('products').update({name:val('n'),category:val('c'),brand:val('b'),power:val('w'),notes:val('no')}).eq('id',id);product(id)};
-  $('#add').onclick=async()=>{await sb.from('units').insert({product_id:id,label:'n°'+(us.length+1)});product(id)};
-}
-
-async function unit(id){
-  const {data:u}=await sb.from('units').select('*,products(name)').eq('id',id).single();
-  const {data:H}=await sb.from('history').select('*').eq('unit_id',id).order('at',{ascending:false}).limit(15);
-  app.innerHTML=`<a href="#/p/${u.product_id}">← ${esc(u.products.name)}</a><h1>${esc(u.products.name)} ${esc(u.label||'')}</h1>
-  <div class="chips">${Object.entries(ST).map(([k,v])=>`<button class="${k} ${u.state===k?'on':''}" data-s="${k}"><span>${v}</span></button>`).join('')}</div>
-  <div class="card">${f('l','Nom de l\'exemplaire',u.label)}${f('d','Adresse DMX',u.dmx)}${f('r','Rôle (ex. spot jardin gauche)',u.role_note)}
-  ${f('sn','N° de série',u.serial)}${f('lo','Emplacement',u.location)}<label for="nt">Note (panne, remarque)</label><textarea id="nt">${esc(u.note)}</textarea>
-  <p class="mu">Tag : ${esc(u.tag_code||'aucun')}</p><button id="sv">Enregistrer</button></div>
-  <h2>Historique</h2>${H.map(h=>`<div class="mu">${new Date(h.at).toLocaleString('fr-FR')} — ${esc(h.event)}</div>`).join('')}`;
-  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{await sb.from('units').update({state:b.dataset.s}).eq('id',id);unit(id)});
-  $('#sv').onclick=async()=>{await sb.from('units').update({label:val('l'),dmx:val('d'),role_note:val('r'),serial:val('sn'),location:val('lo'),note:val('nt')}).eq('id',id);unit(id)};
-}
-
-// URL du tag NFC : https://ton-site/#/t/CODE
-async function tag(code){
-  if(!/^\d{8}$/.test(code))return app.innerHTML=`<h1>Code invalide</h1><p>Un code de tag fait 8 chiffres.</p>`;
-  const {data:u}=await sb.from('units').select('id').eq('tag_code',code).maybeSingle();
-  if(u)return go('/u/'+u.id);
-  const {data:Q}=await sb.from('units').select('id,label,products(name)').is('tag_code',null).limit(30);
-  const target=sessionStorage.target&&Q.find(x=>x.id===sessionStorage.target)||Q[0];
-  app.innerHTML=`<h1>Tag inconnu</h1><p class="mu">Code ${esc(code)}</p>`+(target?
-  `<div class="card"><p>Associer à <b>${esc(target.products.name)} ${esc(target.label||'')}</b> ?</p><button id="ok">Oui, associer</button></div>
-  <h2>Ou choisir un autre</h2>${Q.map(x=>`<button class="alt" data-id="${x.id}">${esc(x.products.name)} ${esc(x.label||'')}</button>`).join(' ')}`:'<p>Aucun exemplaire sans tag. Crée d\'abord ton matériel dans Patch.</p>');
-  const bind=async i=>{const {error}=await sb.from('units').update({tag_code:code}).eq('id',i);if(error)return alert(error.message);
-    const nx=Q.find(x=>x.id!==i);sessionStorage.target=nx?nx.id:'';
-    app.innerHTML=`<h1>✔ Associé</h1>${nx?`<p>Suivant : <b>${esc(nx.products.name)} ${esc(nx.label||'')}</b>. Colle le tag et scanne-le.</p>`:'<p>Tous les exemplaires ont un tag.</p>'}<button id="nx">Mode patch</button>`;$('#nx').onclick=()=>go('/patch')};
-  if(target)$('#ok').onclick=()=>bind(target.id);
-  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>bind(b.dataset.id));
-}
-
-async function patch(){
-  const {data:Q}=await sb.from('units').select('id,label,products(name)').is('tag_code',null);
-  app.innerHTML=`<h1>Mode patch</h1><div class="card"><h2 style="margin-top:0">1. Créer en série</h2>${f('pn','Nom du produit')}${f('pc','Catégorie')}${f('pb','Marque')}${f('pw','Puissance / specs')}${f('pq','Quantité','1','number')}
-  <button id="mk">Créer</button></div>
-  <div class="card"><h2 style="margin-top:0">2. Étiqueter (${Q.length} sans tag)</h2><p class="mu">Choisis l'exemplaire, colle un tag neuf dessus puis approche l'iPhone : l'appli propose l'association. Elle enchaîne sur le suivant.</p>
-  ${Q.map(x=>`<button class="alt" data-id="${x.id}">${esc(x.products.name)} ${esc(x.label||'')}</button>`).join(' ')}</div>
-  <div class="card"><h2 style="margin-top:0">Générer des codes</h2>${f('gn','Nombre de codes','10','number')}<button id="gen">Générer</button>
-  <textarea id="gout" rows="5" readonly placeholder="Les URLs à encoder sur les tags apparaîtront ici" style="margin-top:8px"></textarea></div>
-  <div class="card">${f('man','Code du tag (8 chiffres)')}<button class="alt" id="mg">Ouvrir</button></div>`;
-  $('#mk').onclick=async()=>{const n=Math.max(1,+val('pq')||1);
-    const {data:p,error}=await sb.from('products').insert({name:val('pn'),category:val('pc'),brand:val('pb'),power:val('pw')}).select().single();
-    if(error)return alert(error.message);
-    await sb.from('units').insert(Array.from({length:n},(_,i)=>({product_id:p.id,label:n>1?'n°'+(i+1):null})));patch()};
-  const mark=()=>document.querySelectorAll('[data-id]').forEach(b=>{const on=b.dataset.id===sessionStorage.target;b.style.borderColor=on?'var(--range)':'';b.style.boxShadow=on?'0 0 0 2px var(--range)':''});
-  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{sessionStorage.target=sessionStorage.target===b.dataset.id?'':b.dataset.id;mark()});mark();
-  $('#gen').onclick=async()=>{const n=Math.min(500,Math.max(1,+val('gn')||1));
-    const {data:T}=await sb.from('units').select('tag_code').not('tag_code','is',null);const used=new Set((T||[]).map(t=>t.tag_code)),out=new Set();
-    while(out.size<n){const c=String(Math.floor(Math.random()*1e8)).padStart(8,'0');if(!used.has(c))out.add(c)}
-    const base=location.origin+location.pathname+'#/t/';$('#gout').value=[...out].map(c=>base+c).join('\n');$('#gout').select()};
-  $('#mg').onclick=()=>val('man')&&go('/t/'+val('man'));
-}
-
-async function maint(){
-  const {data:U}=await sb.from('units').select('id,label,state,note,products(name)').in('state',['nettoyer','reparer']).order('state');
-  app.innerHTML=`<h1>Maintenance</h1>`+(U.map(u=>`<a class="card" href="#/u/${u.id}"><div class="row"><b>${esc(u.products.name)} ${esc(u.label||'')}</b>${badge(u.state)}</div><div class="mu">${esc(u.note||'')}</div></a>`).join('')||'<p class="mu">Rien à nettoyer ou réparer.</p>');
-}
-function presta(){app.innerHTML=`<h1>Prestations</h1><div class="card mu">Arrive en v2 : listes de matériel, check-out / check-in par scan, détection de conflits.</div>`}
-boot();
+// À REMPLIR (voir LISEZMOI.md)
+const SUPABASE_URL="COLLE_ICI_TON_URL";
+const SUPABASE_KEY="COLLE_ICI_TA_CLE_ANON";
+</script>
+<script>
+(async()=>{
+const app=document.getElementById("app");
+const ST=["Rangé","Sorti en set","En réparation","Maintenance"];
+const CATS=[["Light","LIG"],["Son","SON"],["Élec","ELE"],["Effets spéciaux","FX"],["Divers","DIV"]];
+const BASE=location.origin+location.pathname;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+if(SUPABASE_URL.startsWith("COLLE")){app.innerHTML="<h1>Presque prêt</h1><p>Ouvre index.html et remplace les deux valeurs en haut du script, comme expliqué dans LISEZMOI.md.</p>";return}
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let P={},q="",filtre=-1,cat="",view="list",cur=null,hi=null,msg="",loaded=false,authMsg="";
+function route(){const m=(new URLSearchParams(location.search).get("u")||"").match(/^(p[a-z0-9]+)-(\d+)$/);if(m){view="prod";cur=m[1];hi=m[2]}}
+function go(v,id){view=v;cur=id;hi=null;msg="";render();scrollTo(0,0)}
+async function load(){const r=await sb.from("products").select("*");if(r.error){msg="Lecture du stock impossible. Recharge la page.";loaded=true;return}P={};r.data.forEach(d=>P[d.id]=d);loaded=true}
+async function save(id,p){P[id]=p;const{id:_i,owner:_o,created_at:_c,...row}=p;const r=await sb.from("products").upsert({id,...row});msg=r.error?"Enregistrement impossible. Vérifie ta connexion et réessaie.":"Enregistré.";if(r.error)await load();render()}
+const copy=()=>JSON.parse(JSON.stringify(P[cur]));
+function addUnits(p,n){for(let i=0;i<n;i++)p.units[p.next++]={s:0,note:"",puce:false}}
+function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).map(w=>w.slice(0,3)).join("").slice(0,8)||"PRD"}
+function makeCode(type,nom){const pre=(CATS.find(c=>c[0]==type)||[0,"DIV"])[1];const base=pre+"-"+slug(nom);const used=new Set(Object.values(P).map(p=>p.code));let c=base,i=2;while(used.has(c))c=base+i++;return c}
+const ucode=(p,n)=>(p.code||slug(p.nom))+"-"+String(n).padStart(2,"0");
+const link=(id,n)=>BASE+"?u="+id+"-"+n;
+const catOpts=sel=>{const l=CATS.map(c=>c[0]);if(sel&&!l.includes(sel))l.push(sel);return l.map(c=>`<option ${c==sel?"selected":""}>${esc(c)}</option>`).join("")};
+function list(){
+const w=q.toLowerCase();
+const out=Object.entries(P).filter(([id,p])=>(!cat||p.type==cat)&&[p.type,p.nom,p.marque,p.code].join(" ").toLowerCase().includes(w)&&(filtre<0||Object.values(p.units).some(u=>u.s==filtre))).sort((a,b)=>a[1].nom.localeCompare(b[1].nom));
+if(!out.length)return `<p class="muted">${Object.keys(P).length?"Aucun produit ne correspond.":"Ta boîte est vide. Ajoute ton premier produit."}</p>`;
+const g={};out.forEach(o=>(g[o[1].type||"Divers"]??=[]).push(o));
+const order=[...CATS.map(c=>c[0]),...Object.keys(g).filter(k=>!CATS.some(c=>c[0]==k))].filter(k=>g[k]);
+return order.map(k=>`<h2>${esc(k)}</h2>`+g[k].map(([id,p])=>{const u=Object.values(p.units);const c=ST.map((s,i)=>[u.filter(x=>x.s==i).length,s]).filter(x=>x[0]).map(x=>x[0]+" "+x[1].toLowerCase()).join(", ");
+return `<button class="box" data-open="${esc(id)}">${esc(p.nom)}<small>${esc([p.marque,p.code].filter(Boolean).join(", "))}</small><small>${c||"Aucun exemplaire"}</small></button>`}).join("")).join("")}
+function form(p){
+return `<div class="row"><button data-back>Retour</button></div><h1>${p?"Modifier le produit":"Nouveau produit"}</h1><form id="f"><label>Catégorie<select name="type" required>${catOpts(p?.type)}</select></label><label>Nom<input name="nom" value="${esc(p?.nom)}" required></label><label>Marque<input name="marque" value="${esc(p?.marque)}"></label>${p?`<p class="muted">Référence : ${esc(p.code)}</p>`:'<label>Nombre d’exemplaires<input name="qty" type="number" min="1" max="200" value="1" required></label><p class="muted" id="pre"></p>'}<button class="main">${p?"Enregistrer":"Créer et patcher les puces"}</button></form>`}
+function prod(){const p=P[cur];if(!p)return `<p>Ce produit n’existe pas ou a été supprimé.</p><button data-back>Voir le stock</button>`;
+const todo=Object.values(p.units).filter(u=>!u.puce).length;
+return `<div class="row"><button data-back>Retour</button><button data-edit>Modifier</button></div><h1>${esc(p.nom)}</h1><p class="muted">${esc([p.type,p.marque,p.code].filter(Boolean).join(", "))}</p>${todo?`<button class="main full" data-patch>Patcher les puces (${todo} à écrire)</button>`:""}`+
+Object.entries(p.units).map(([n,u])=>`<div class="box s${u.s} ${n===hi?"on":""}" id="u${esc(n)}"><h2 class="code">${esc(ucode(p,n))}</h2><p class="state"><i></i>${ST[u.s]}</p><label>Changer le statut<select data-s="${esc(n)}">${ST.map((s,i)=>`<option value="${i}" ${u.s==i?"selected":""}>${s}</option>`).join("")}</select></label><label>Remarque<input data-note="${esc(n)}" value="${esc(u.note)}"></label><label>Lien de la puce<input readonly value="${esc(link(cur,n))}"></label><div class="row"><button data-copy="${esc(n)}">Copier le lien</button><button data-puce="${esc(n)}">${u.puce?"Puce posée ✓":"Marquer la puce posée"}</button><button data-del="${esc(n)}">Supprimer</button></div></div>`).join("")+
+`<div class="row"><button class="main" data-plus>Ajouter un exemplaire</button><button data-delp>Supprimer le produit</button></div>`}
+function patch(){const p=P[cur];if(!p)return `<button data-back>Voir le stock</button>`;
+const all=Object.keys(p.units),todo=all.filter(n=>!p.units[n].puce);
+if(!todo.length)return `<h1>Puces prêtes</h1><p>Les ${all.length} puces de « ${esc(p.nom)} » sont écrites. Teste-en une : approche l’iPhone et touche la notification.</p><div class="row"><button class="main" data-open="${esc(cur)}">Voir la fiche</button><button data-back>Retour au stock</button></div>`;
+const n=todo[0];
+return `<div class="row"><button data-open="${esc(cur)}">Fiche</button></div><h1>Patcher les puces</h1><p class="muted">${all.length-todo.length} posée(s) sur ${all.length}</p><div class="box s1"><h2 class="code">${esc(ucode(p,n))}</h2><label>Lien à écrire<input readonly value="${esc(link(cur,n))}"></label><button class="main full" data-copy="1">Copier le lien</button><button class="full" data-done="${esc(n)}">Puce écrite, suivante</button></div><p class="muted">Dans NFC Tools : Écrire, Ajouter un enregistrement, URL, colle le lien, Écrire, puis approche la puce. Colle une étiquette « ${esc(ucode(p,n))} » dessus pour ne pas les mélanger.</p>`}
+function authView(){return `<p class="brand">StuffBox</p><h1>Connexion</h1><p class="muted" style="margin-bottom:14px">Tout ton matos, bien rangé.</p><form id="a"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Mot de passe (8 caractères minimum)<input name="pw" type="password" autocomplete="current-password" minlength="8" required></label><div class="row"><button class="main" data-mode="in">Se connecter</button><button data-mode="up">Créer mon compte</button></div></form><p role="status">${esc(authMsg)}</p>`}
+function render(){
+if(!sess){app.innerHTML=authView();return}
+if(!loaded)return;
+if(view=="list")app.innerHTML=`<p class="brand">StuffBox</p><h1>Mon matos</h1><p class="muted" style="margin:-4px 0 14px">Tout ton matos, bien rangé.</p><div class="row"><input id="q" type="search" placeholder="Chercher un câble, un casque…" aria-label="Rechercher" value="${esc(q)}"></div><div class="row"><select id="ct" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option>${CATS.map(c=>`<option ${cat==c[0]?"selected":""}>${esc(c[0])}</option>`).join("")}</select><select id="fl" aria-label="Filtrer par statut"><option value="-1">Tous les statuts</option>${ST.map((s,i)=>`<option value="${i}" ${filtre==i?"selected":""}>${s}</option>`).join("")}</select></div><button class="main full" data-new>Ajouter un produit</button><div id="l">${list()}</div><p role="status">${esc(msg)}</p><button data-out>Se déconnecter</button>`;
+else app.innerHTML=(view=="prod"?prod():view=="patch"?patch():form(view=="edit"?P[cur]:null))+`<p role="status">${esc(msg)}</p>`;
+if(view=="new")pre();
+if(hi&&view=="prod"){document.getElementById("u"+hi)?.scrollIntoView();hi=null}}
+function pre(){const f=document.getElementById("f"),el=document.getElementById("pre");if(f&&el){const v=f.elements;el.textContent=v.nom.value?"Référence prévue : "+makeCode(v.type.value,v.nom.value)+"-01, -02…":""}}
+app.addEventListener("input",e=>{if(e.target.id=="q"){q=e.target.value;document.getElementById("l").innerHTML=list()}else if(e.target.closest("#f"))pre()});
+app.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(t.id=="fl"){filtre=+t.value;render()}else if(t.id=="ct"){cat=t.value;render()}else if(d.s){const p=copy();p.units[d.s].s=+t.value;save(cur,p)}else if(d.note){const p=copy();p.units[d.note].note=t.value;save(cur,p)}else if(t.closest("#f"))pre()});
+app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.open)go("prod",d.open);else if("new"in d)go("new");else if("back"in d)view=="edit"?go("prod",cur):go("list");else if("edit"in d)go("edit",cur);else if("patch"in d)go("patch",cur);
+else if("out"in d){await sb.auth.signOut()}
+else if(d.done){const p=copy();p.units[d.done].puce=true;save(cur,p)}
+else if("plus"in d){const p=copy();addUnits(p,1);save(cur,p)}
+else if(d.puce){const p=copy();p.units[d.puce].puce=!p.units[d.puce].puce;save(cur,p)}
+else if(d.copy){const i=b.closest(".box").querySelector("[readonly]");try{await navigator.clipboard.writeText(i.value);b.textContent="Lien copié"}catch(x){i.select();b.textContent="Copie le lien sélectionné"}}
+else if(d.del||"delp"in d){if(!d.armed){d.armed=1;b.textContent="Toucher pour confirmer";return}
+if(d.del){const p=copy();delete p.units[d.del];save(cur,p)}else{const r=await sb.from("products").delete().eq("id",cur);if(r.error){msg="Suppression impossible.";render()}else{delete P[cur];go("list")}}}});
+app.addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+if(e.target.id=="a"){authMsg="";const mode=e.submitter?.dataset.mode;const r=mode=="up"?await sb.auth.signUp({email:v.email,password:v.pw}):await sb.auth.signInWithPassword({email:v.email,password:v.pw});
+if(r.error)authMsg=mode=="up"?"Création impossible : "+r.error.message:"Connexion impossible. Vérifie l’e-mail et le mot de passe.";else if(mode=="up"&&!r.data.session)authMsg="Compte créé. Confirme ton e-mail, puis connecte-toi.";render();return}
+const neu=view=="new";
+if(neu){const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const p={type:v.type,nom:v.nom.trim(),marque:v.marque.trim(),code:makeCode(v.type,v.nom),next:1,units:{}};addUnits(p,Math.min(200,+v.qty||1));cur=id;view="patch";save(id,p)}
+else{const p=copy();p.type=v.type;p.nom=v.nom.trim();p.marque=v.marque.trim();view="prod";save(cur,p)}});
+let sess=(await sb.auth.getSession()).data.session;
+sb.auth.onAuthStateChange(async(ev,s)=>{const was=!!sess;sess=s;if(s&&!was){loaded=false;await load()}if(!s){P={};loaded=false;view="list"}render()});
+route();
+if(sess)await load();
+render();
+})();
 </script></body></html>
